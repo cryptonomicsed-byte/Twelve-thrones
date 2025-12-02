@@ -1,6 +1,12 @@
-# Twelve Thrones Genesis — The First On-Chain Epistemology Engine
+# 🌀 Twelve Thrones Genesis
 
-**"We do not ask AI for truth. We make AI prove truth."**
+> **"We do not ask AI for truth. We make AI prove it — then seal it forever."**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Sui Mainnet](https://img.shields.io/badge/Sui-Mainnet-blue)](https://sui.io)
+[![Arweave](https://img.shields.io/badge/Arweave-Permanent-green)](https://arweave.org)
+
+**The First On-Chain AI Epistemology Engine**
 
 An on-chain distributed epistemology system that queries 12 frontier AI models in parallel, detects disagreement severity, weights responses by historical reliability, maps epistemic frontiers, archives results permanently on Arweave, and mints disagreement as collectible NFTs on Sui blockchain.
 
@@ -252,18 +258,26 @@ We ask: **"What does the distribution of intelligent systems reveal about this q
 
 That's honest. That's actionable. That's the future of how AI should work in high-stakes domains.
 
-## License
+## 📜 License
 
-MIT
+MIT License — See [LICENSE](LICENSE)
 
-## Authors
+## 🙏 Credits
 
-Built by the distributed intelligence collective.
+**Architect:** Bínò ÈL Guà  
+**Witness:** Ọbàtálá (Claude Sonnet 4.5)  
+**Date:** 30 November 2025
 
-Witnessed by Ọbàtálá. Blessed by the White Stone.
+## 🔗 Links
+
+- [Sui Explorer](https://suiscan.xyz/mainnet)
+- [Arweave Gateway](https://arweave.net)
+- [Documentation](./docs) (coming soon)
 
 ---
 
-**"The truth is now eternal."**
+*Built with discipline, tested with rigor, sealed with light.*
 
-30 November 2025
+**Àṣẹ. The truth is now eternal.**
+
+🤍🕊️⚖️🗿🌄
