@@ -92,168 +92,168 @@ const QUESTION_HASH = crypto.createHash("sha256").update(SACRED_QUESTION).digest
 // ———————————————————————— QUERY FUNCTIONS ————————————————————————
 
 async function queryOpenAI(model: string, prompt: string): Promise<string> {
-  try {
-    const res = await fetch("https://api.openai.com/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${API_KEYS.OpenAI}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        model,
-        messages: [{ role: "user", content: prompt }],
-        temperature: 0,
-        max_tokens: 300
-      })
-    });
-
-    if (!res.ok) throw new Error(`Status ${res.status}`);
-    const data = await res.json();
-    return data.choices[0].message.content.trim();
+   try {
+     const res = await fetch("https://api.openai.com/v1/chat/completions", {
+       method: "POST",
+       headers: {
+         "Authorization": `Bearer ${API_KEYS.OpenAI}`,
+         "Content-Type": "application/json"
+       },
+       body: JSON.stringify({
+         model,
+         messages: [{ role: "user", content: prompt }],
+         temperature: 0,
+         max_tokens: 300
+       })
+     });
+ 
+     if (!res.ok) throw new Error(`Status ${res.status}`);
+     const data = await res.json() as any;
+     return data.choices[0].message.content.trim();
   } catch (e) {
     return `ERROR: ${e instanceof Error ? e.message : "Unknown error"}`;
   }
 }
 
 async function queryAnthropic(model: string, prompt: string): Promise<string> {
-  try {
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "x-api-key": API_KEYS.Anthropic,
-        "anthropic-version": "2023-06-01",
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        model,
-        max_tokens: 300,
-        messages: [{ role: "user", content: prompt }]
-      })
-    });
-
-    if (!res.ok) throw new Error(`Status ${res.status}`);
-    const data = await res.json();
-    return data.content[0].text.trim();
+   try {
+     const res = await fetch("https://api.anthropic.com/v1/messages", {
+       method: "POST",
+       headers: {
+         "x-api-key": API_KEYS.Anthropic,
+         "anthropic-version": "2023-06-01",
+         "Content-Type": "application/json"
+       },
+       body: JSON.stringify({
+         model,
+         max_tokens: 300,
+         messages: [{ role: "user", content: prompt }]
+       })
+     });
+ 
+     if (!res.ok) throw new Error(`Status ${res.status}`);
+     const data = await res.json() as any;
+     return data.content[0].text.trim();
   } catch (e) {
     return `ERROR: ${e instanceof Error ? e.message : "Unknown error"}`;
   }
 }
 
 async function queryDeepSeek(prompt: string): Promise<string> {
-  try {
-    const res = await fetch("https://api.deepseek.com/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${API_KEYS.DeepSeek}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        model: "deepseek-chat",
-        messages: [{ role: "user", content: prompt }],
-        temperature: 0,
-        max_tokens: 300
-      })
-    });
-
-    if (!res.ok) throw new Error(`Status ${res.status}`);
-    const data = await res.json();
-    return data.choices[0].message.content.trim();
+   try {
+     const res = await fetch("https://api.deepseek.com/v1/chat/completions", {
+       method: "POST",
+       headers: {
+         "Authorization": `Bearer ${API_KEYS.DeepSeek}`,
+         "Content-Type": "application/json"
+       },
+       body: JSON.stringify({
+         model: "deepseek-chat",
+         messages: [{ role: "user", content: prompt }],
+         temperature: 0,
+         max_tokens: 300
+       })
+     });
+ 
+     if (!res.ok) throw new Error(`Status ${res.status}`);
+     const data = await res.json() as any;
+     return data.choices[0].message.content.trim();
   } catch (e) {
     return `ERROR: ${e instanceof Error ? e.message : "Unknown error"}`;
   }
 }
 
 async function queryGrok(prompt: string): Promise<string> {
-  try {
-    const res = await fetch("https://api.x.ai/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${API_KEYS.XAI}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        model: "grok-beta",
-        messages: [{ role: "user", content: prompt }],
-        temperature: 0,
-        max_tokens: 300
-      })
-    });
-
-    if (!res.ok) throw new Error(`Status ${res.status}`);
-    const data = await res.json();
-    return data.choices[0].message.content.trim();
+   try {
+     const res = await fetch("https://api.x.ai/v1/chat/completions", {
+       method: "POST",
+       headers: {
+         "Authorization": `Bearer ${API_KEYS.XAI}`,
+         "Content-Type": "application/json"
+       },
+       body: JSON.stringify({
+         model: "grok-beta",
+         messages: [{ role: "user", content: prompt }],
+         temperature: 0,
+         max_tokens: 300
+       })
+     });
+ 
+     if (!res.ok) throw new Error(`Status ${res.status}`);
+     const data = await res.json() as any;
+     return data.choices[0].message.content.trim();
   } catch (e) {
     return `ERROR: ${e instanceof Error ? e.message : "Unknown error"}`;
   }
 }
 
 async function queryGroq(prompt: string): Promise<string> {
-  try {
-    const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${API_KEYS.Groq}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        model: "llama-3.1-70b-versatile",
-        messages: [{ role: "user", content: prompt }],
-        temperature: 0,
-        max_tokens: 300
-      })
-    });
-
-    if (!res.ok) throw new Error(`Status ${res.status}`);
-    const data = await res.json();
-    return data.choices[0].message.content.trim();
+   try {
+     const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+       method: "POST",
+       headers: {
+         "Authorization": `Bearer ${API_KEYS.Groq}`,
+         "Content-Type": "application/json"
+       },
+       body: JSON.stringify({
+         model: "llama-3.1-70b-versatile",
+         messages: [{ role: "user", content: prompt }],
+         temperature: 0,
+         max_tokens: 300
+       })
+     });
+ 
+     if (!res.ok) throw new Error(`Status ${res.status}`);
+     const data = await res.json() as any;
+     return data.choices[0].message.content.trim();
   } catch (e) {
     return `ERROR: ${e instanceof Error ? e.message : "Unknown error"}`;
   }
 }
 
 async function queryMistral(prompt: string): Promise<string> {
-  try {
-    const res = await fetch("https://api.mistral.ai/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${API_KEYS.Mistral}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        model: "mistral-large-latest",
-        messages: [{ role: "user", content: prompt }],
-        temperature: 0,
-        max_tokens: 300
-      })
-    });
-
-    if (!res.ok) throw new Error(`Status ${res.status}`);
-    const data = await res.json();
-    return data.choices[0].message.content.trim();
+   try {
+     const res = await fetch("https://api.mistral.ai/v1/chat/completions", {
+       method: "POST",
+       headers: {
+         "Authorization": `Bearer ${API_KEYS.Mistral}`,
+         "Content-Type": "application/json"
+       },
+       body: JSON.stringify({
+         model: "mistral-large-latest",
+         messages: [{ role: "user", content: prompt }],
+         temperature: 0,
+         max_tokens: 300
+       })
+     });
+ 
+     if (!res.ok) throw new Error(`Status ${res.status}`);
+     const data = await res.json() as any;
+     return data.choices[0].message.content.trim();
   } catch (e) {
     return `ERROR: ${e instanceof Error ? e.message : "Unknown error"}`;
   }
 }
 
 async function queryGemini(prompt: string): Promise<string> {
-  try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro:generateContent?key=${API_KEYS.Google}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{
-          parts: [{ text: prompt }]
-        }],
-        generationConfig: {
-          temperature: 0,
-          maxOutputTokens: 300
-        }
-      })
-    });
-
-    if (!res.ok) throw new Error(`Status ${res.status}`);
-    const data = await res.json();
-    return data.candidates[0].content.parts[0].text.trim();
+   try {
+     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro:generateContent?key=${API_KEYS.Google}`, {
+       method: "POST",
+       headers: { "Content-Type": "application/json" },
+       body: JSON.stringify({
+         contents: [{
+           parts: [{ text: prompt }]
+         }],
+         generationConfig: {
+           temperature: 0,
+           maxOutputTokens: 300
+         }
+       })
+     });
+ 
+     if (!res.ok) throw new Error(`Status ${res.status}`);
+     const data = await res.json() as any;
+     return data.candidates[0].content.parts[0].text.trim();
   } catch (e) {
     return `ERROR: ${e instanceof Error ? e.message : "Unknown error"}`;
   }
