@@ -1,10 +1,6 @@
-# 🌀 Twelve Thrones Genesis
-
-> **"We do not ask AI for truth. We make AI prove it — then seal it forever."**
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Sui Mainnet](https://img.shields.io/badge/Sui-Mainnet-blue)](https://sui.io)
-[![Arweave](https://img.shields.io/badge/Arweave-Permanent-green)](https://arweave.org)
+![Version](https://img.shields.io/badge/version-v1.0.0-blue)
+![License](https://img.shields.io/badge/license-BSL_1.1-orange)
+![Layer](https://img.shields.io/badge/layer-Coordination-purple)
 
 **The First On-Chain AI Epistemology Engine**
 
@@ -281,3 +277,12 @@ MIT License — See [LICENSE](LICENSE)
 **Àṣẹ. The truth is now eternal.**
 
 🤍🕊️⚖️🗿🌄
+
+---
+
+## Part of the Technosis Sovereign Ecosystem
+
+This component is a core piece of a larger architecture for creating and coordinating sovereign AI. For more information, see the [organism-core repository](https://github.com/Bino-Elgua/organism-core).
+
+Àṣẹ.
+
