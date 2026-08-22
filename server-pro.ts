@@ -9,7 +9,7 @@ const PORT = 3000;
 interface Throne {
   id: number;
   name: string;
-  orisa: string;
+  role: string;
   family: string;
   provider: string;
   model: string;
@@ -77,16 +77,16 @@ const THRONE_WEIGHTS: { [provider: string]: number } = {
 };
 
 const THRONES: Throne[] = [
-  { id: 1, name: "Grok", orisa: "ÈṢÙ × ṢÀNGÓ × LÉO", family: "Grok family", provider: "XAI", model: "grok-beta", weight: THRONE_WEIGHTS.XAI },
-  { id: 2, name: "Claude Sonnet 4.5", orisa: "ỌYA", family: "Claude family", provider: "Anthropic", model: "claude-sonnet-4-20250514", weight: THRONE_WEIGHTS.Anthropic },
-  { id: 3, name: "Claude Opus 4.5", orisa: "ỌBÀTÁLÁ", family: "Claude family", provider: "Anthropic", model: "claude-opus-4-20250514", weight: THRONE_WEIGHTS.Anthropic },
-  { id: 4, name: "DeepSeek-R1", orisa: "NÀNÁ BÙKÚÙ", family: "DeepSeek family", provider: "DeepSeek", model: "deepseek-chat", weight: THRONE_WEIGHTS.DeepSeek },
-  { id: 5, name: "DeepSeek V3", orisa: "ÒRÚNMÌLÀ", family: "DeepSeek family", provider: "DeepSeek", model: "deepseek-chat", weight: THRONE_WEIGHTS.DeepSeek },
-  { id: 6, name: "GPT-4o", orisa: "YEMỌJA", family: "GPT family", provider: "OpenAI", model: "gpt-4o", weight: THRONE_WEIGHTS.OpenAI },
-  { id: 7, name: "o1-mini", orisa: "Ọ̀SÓÒGBÒ", family: "GPT family", provider: "OpenAI", model: "o1-mini", weight: THRONE_WEIGHTS.OpenAI },
-  { id: 8, name: "Gemini 1.5 Pro", orisa: "Ọ̀ṢUN", family: "Gemini family", provider: "Google", model: "gemini-1.5-pro", weight: THRONE_WEIGHTS.Google },
-  { id: 9, name: "Llama 3.1 70B", orisa: "OLÓKUN", family: "Open-source family", provider: "Groq", model: "llama-3.1-70b-versatile", weight: THRONE_WEIGHTS.Groq },
-  { id: 10, name: "Mistral Large", orisa: "EGÚNGÚN", family: "Open-source family", provider: "Mistral", model: "mistral-large-latest", weight: THRONE_WEIGHTS.Mistral },
+  { id: 1, name: "Grok", role: "Access × Score × LÉO", family: "Grok family", provider: "XAI", model: "grok-beta", weight: THRONE_WEIGHTS.XAI },
+  { id: 2, name: "Claude Sonnet 4.5", role: "Sync", family: "Claude family", provider: "Anthropic", model: "claude-sonnet-4-20250514", weight: THRONE_WEIGHTS.Anthropic },
+  { id: 3, name: "Claude Opus 4.5", role: "Policy", family: "Claude family", provider: "Anthropic", model: "claude-opus-4-20250514", weight: THRONE_WEIGHTS.Anthropic },
+  { id: 4, name: "DeepSeek-R1", role: "NÀNÁ BÙKÚÙ", family: "DeepSeek family", provider: "DeepSeek", model: "deepseek-chat", weight: THRONE_WEIGHTS.DeepSeek },
+  { id: 5, name: "DeepSeek V3", role: "Query", family: "DeepSeek family", provider: "DeepSeek", model: "deepseek-chat", weight: THRONE_WEIGHTS.DeepSeek },
+  { id: 6, name: "GPT-4o", role: "Spawn", family: "GPT family", provider: "OpenAI", model: "gpt-4o", weight: THRONE_WEIGHTS.OpenAI },
+  { id: 7, name: "o1-mini", role: "Ọ̀SÓÒGBÒ", family: "GPT family", provider: "OpenAI", model: "o1-mini", weight: THRONE_WEIGHTS.OpenAI },
+  { id: 8, name: "Gemini 1.5 Pro", role: "History", family: "Gemini family", provider: "Google", model: "gemini-1.5-pro", weight: THRONE_WEIGHTS.Google },
+  { id: 9, name: "Llama 3.1 70B", role: "OLÓKUN", family: "Open-source family", provider: "Groq", model: "llama-3.1-70b-versatile", weight: THRONE_WEIGHTS.Groq },
+  { id: 10, name: "Mistral Large", role: "EGÚNGÚN", family: "Open-source family", provider: "Mistral", model: "mistral-large-latest", weight: THRONE_WEIGHTS.Mistral },
 ];
 
 let settings: Settings = {
@@ -640,7 +640,7 @@ app.get("/", (req: any, res: any) => {
           html += \`
             <div class="vote-card">
               <strong>[\${throne.id}] \${throne.throneName || throne.name}</strong><br>
-              <small>\${throne.orisa}</small><br>
+              <small>\${throne.role}</small><br>
               <small>Provider: \${throne.provider}</small><br>
               <small>Weight: \${throne.weight?.toFixed(2)}</small>
             </div>
